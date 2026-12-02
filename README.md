@@ -5,6 +5,7 @@
 | Field        | Value |
 |--------------|-------|
 | url          | https://teamid.live |
+| type         | Solid Pivot Server |
 | register     | https://teamid.live/.account/login/password/register/ |
 | login        | https://teamid.live/.account/login/password/ |
 | version      | 1.8.2 |
