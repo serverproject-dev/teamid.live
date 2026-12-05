@@ -20,13 +20,13 @@
 a
 {
 text-decoration-line: underline;
-text-decoration-color: white;
+text-decoration-color: red;
 }
 .index-page {
-    background-color: #000000;
+    background-color: #ffffff;
     font-size: 1em;
     font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
-    color: #f8f8f8;
+    color: #000000;
   }
 
 .index-page .header {
@@ -75,6 +75,25 @@ background-color: #f8f8f8;
  .index-page .logo {
     color: #f8f8f8;
   }
+  .github-logo {
+      display: inline-block;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      margin: 0.5rem 0;
+      overflow: hidden;
+      border: 2px solid #bdc3c7;
+      transition: transform 0.3s;
+    }
+     .github-logo:hover {
+      transform: scale(1.1);
+    }
+
+    .github-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 </style>
 </head>
 <body class="index-page" bgcolor = "black">
@@ -103,17 +122,83 @@ background-color: #f8f8f8;
     <!-- <h3 style="display:none" id="loggedIn" class="webId"></h3> -->
 
     <div class="content">
+    <p>
+  This is an independent, experimental Solid pod provider run in the EU.
+  Data is hosted in Strasbourg; the platform is monitored
+  (see live status) and runs on a supported, patched operating system.
+  No SLA — if you need a guaranteed service level, this is not it.
+</p>
 <div>
-<br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
-<div align = "center">This is <a href = "https://github.com/solid-contrib/pivot">Solid Pivot Server</a> 1.9.2 running <a href = "https://github.com/SolidOS/mashlib">mashlib</a> 3.1.2 by <a href = "https://meisdata.io">meisdata.io</a></div>
-<br />
+<br /><br /><br />
 <div align = "center"><a href = "https://solidos.github.io/mashlib/dist/browse.html">Databrowser</a></div>
 <br /><br /><br />
-<div align = "center"><a href = "https://www.serverproject.de/files/teamid_live_terms.txt">Impressum</a> / location <a href = "https://tools.keycdn.com/geo?host=teamid.live">Strasbourg</a></div>
 </div>
 <br />
-<div align = "center">suffix configuration</div>
-<br /><br /><br /><br />
+<br /><br />
+<table align="center" border=1>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>url</td>
+      <td><a href="https://teamid.live">https://teamid.live</a></td>
+    </tr>
+    <tr>
+      <td>type</td>
+      <td>Solid Pivot Server</td>
+    </tr>
+    <tr>
+      <td>configuration</td>
+      <td>suffix</td>
+    </tr>
+    <tr>
+      <td>register</td>
+      <td><a href="https://teamid.live/.account/login/password/register/">https://teamid.live/.account/login/password/register/</a></td>
+    </tr>
+    <tr>
+      <td>login</td>
+      <td><a href="https://teamid.live/.account/login/password/">https://teamid.live/.account/login/password/</a></td>
+    </tr>
+    <tr>
+      <td>version</td>
+      <td>1.9.2</td>
+    </tr>
+    <tr>
+      <td>mashlib</td>
+      <td>3.1.2</td>
+    </tr>
+    <tr>
+      <td>chat</td>
+      <td><a href="https://matrix.to/#/!wGVxVQktxjyORNHQrA:matrix.org?via=matrix.org&amp;via=gitter.im&amp;via=chat.semantic.works">https://matrix.to/#/!wGVxVQktxjyORNHQrA:matrix.org?via=matrix.org&amp;via=gitter.im&amp;via=chat.semantic.works</a></td>
+    </tr>
+    <tr>
+      <td>terms</td>
+      <td><a href = "https://serverproject.de/files/teamid_live_terms.txt">https://serverproject.de/files/teamid_live_terms.txt</a></td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td><a href = "https://status.solidweb.app/status/thing/">https://status.solidweb.app/status/thing/</a></td>
+    </tr>
+    <tr>
+      <td>last_touched</td>
+      <td>2026-12-05</td>
+    </tr>
+  </tbody>
+</table>
+<br /><br /><br />
+<div align="center">
+<a href="https://github.com/serverproject-dev/teamid.live/" target="_blank" rel="noopener noreferrer" class="github-logo" title="View on GitHub">
+      <img src="https://serverproject.de/solid-tafel/github_claude.png" alt="GitHub">
+    </a>
+    <div align="center">
+    <p style="font-size: 0.8rem; color: #95a5a6;">
+      <span>v1.9.2</span> | The <a href="https://solidproject.org">Solid</a> Project
+    </p>
+    </div>
 <!-- <div align = "right"><img src = "https://www.serverproject.de/june.png" width = "80" height = "80"></div> -->
 </div> <!-- end content-->
 </div> <!-- end container-->
