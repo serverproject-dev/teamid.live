@@ -20,30 +20,8 @@
           "emailConfig_host": "smtp-pulse.com",
           "emailConfig_port": 465,
           "emailConfig_auth_user": "meisdata@gmail.com",
-          "emailConfig_auth_pass": "black"
+          "emailConfig_auth_pass": "black"          
         }
-      },
-      {
-        "comment": "Serve Mashlib static files from /dist/ folder.",
-        "@id": "urn:solid-server:default:StaticAssetHandler",
-        "@type": "StaticAssetHandler",
-        "assets": [
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/",
-            "filePath": "./node_modules/mashlib/dist/"
-          }
-        ]
-      },
-      {
-        "comment": "Remove the Markdown to HTML converter from the default chained converter",
-        "@type": "Override",
-        "overrideInstance": { "@id": "urn:solid-server:default:ChainedConverter" },
-        "overrideSteps": [{
-          "@type": "OverrideListRemove",
-          "overrideParameter": { "@id": "ChainedConverter:_converters" },
-          "overrideTarget": { "@id": "urn:solid-server:default:MarkdownToHtmlConverter" }
-        }]
       },
       {
         "comment": "The location of the new pod templates folder.",
@@ -69,8 +47,14 @@
         }
       },
       {
-        "comment": "Serve Databrowser as default representation",
-        "@id": "urn:solid-server:default:DefaultUiConverter",
+        "comment": [
+          "Serve Databrowser as default representation.",
+          "CSS 7.3 moved the default instance into css:config/util/index/default.json,",
+          "so this is an Override of that instance rather than a second definition."
+        ],
+        "@type": "Override",
+        "overrideInstance": { "@id": "urn:solid-server:default:DefaultUiConverter" },
+        "overrideParameters": {
         "@type": "ConstantConverter",
         "contentType": "text/html",
         "filePath": "./node_modules/mashlib/dist/databrowser.html",
@@ -81,9 +65,33 @@
           "image/*",
           "application/pdf"
         ]
+        }
+      },
+      {
+        "comment": "Remove the Markdown to HTML converter from the default chained converter",
+        "@type": "Override",
+        "overrideInstance": { "@id": "urn:solid-server:default:ChainedConverter" },
+        "overrideSteps": [{
+          "@type": "OverrideListRemove",
+          "overrideParameter": { "@id": "ChainedConverter:_converters" },
+          "overrideTarget": { "@id": "urn:solid-server:default:MarkdownToHtmlConverter" }
+        }]
+      },
+      {
+        "comment": "Serve Mashlib static files from /dist/ folder.",
+        "@id": "urn:solid-server:default:StaticAssetHandler",
+        "@type": "StaticAssetHandler",
+        "assets": [
+          {
+            "@type": "StaticAssetEntry",
+            "relativeUrl": "/",
+            "filePath": "./node_modules/mashlib/dist/"
+          }
+        ]
       }
     ]
   }
+
 ```
 
 `/data/pivot0/pivot/config/prod.json`
