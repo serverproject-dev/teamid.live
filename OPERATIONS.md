@@ -8,33 +8,33 @@ config dec 2026
 
 `/data/pivot0/pivot`
 ```
-total 656
-drwxr-xr-x  11 root root   4096 Mar  1 04:51 .
-drwxr-xr-x   3 root root   4096 Feb 24 15:20 ..
--rw-r--r--   1 root root     74 Feb 24 15:20 before.ttl
--rw-r--r--   1 root root      4 Feb 24 15:20 .componentsignore
-drwxr-xr-x   5 root root   4096 Feb 25 07:43 config
--rw-r--r--   1 root root   3517 Feb 24 15:30 custom-config.json
-drwxr-xr-x   4 root root   4096 Feb 24 19:11 data
--rw-r--r--   1 root root      0 Mar  1 04:51 dir_inst
-drwxr-xr-x   7 root root   4096 Feb 24 15:57 dist
-drwxr-xr-x   8 root root   4096 Feb 25 07:43 .git
--rw-r--r--   1 root root    148 Feb 24 15:20 .gitignore
--rw-r--r--   1 root root    598 Feb 24 15:20 jest.config.js
--rw-r--r--   1 root root    219 Feb 24 15:20 jest.coverage.config.js
--rw-r--r--   1 root root   1120 Feb 24 15:20 LICENSE
-drwxr-xr-x 633 root root  20480 Feb 24 18:28 node_modules
--rw-r--r--   1 root root     30 Feb 24 15:20 .npmignore
--rw-r--r--   1 root root   2272 Feb 24 18:28 package.json
--rw-r--r--   1 root root 550863 Feb 24 18:28 package-lock.json
--rw-r--r--   1 root root    115 Feb 24 15:20 patch.ttl
--rw-r--r--   1 root root    248 Feb 24 19:28 pm3.sh
--rw-r--r--   1 root root   6826 Feb 24 15:20 README.md
-drwxr-xr-x   6 root root   4096 Feb 24 15:20 src
-drwxr-xr-x   4 root root   4096 Feb 24 15:20 templates
-drwxr-xr-x   5 root root   4096 Feb 24 15:20 test
--rw-r--r--   1 root root    474 Feb 24 15:20 tsconfig.json
-drwxr-xr-x   2 root root   4096 Feb 24 17:17 www
+total 736
+drwxr-xr-x  11 root root   4096 Dec  6 07:41 .
+drwxr-xr-x   3 root root   4096 Oct  7 10:33 ..
+-rw-r--r--   1 root root     74 Oct  7 10:33 before.ttl
+-rw-r--r--   1 root root      4 Oct  7 10:33 .componentsignore
+drwxr-xr-x   5 root root   4096 Dec  3 19:39 config
+-rw-r--r--   1 root root   3223 Dec  3 19:36 custom-config.json
+-rw-r--r--   1 root root   2923 Dec  3 19:26 customconfigsafe.json
+drwxr-xr-x   7 root root   4096 Oct  7 10:35 dist
+drwxr-xr-x   8 root root   4096 Dec  7 15:35 .git
+drwxr-xr-x   3 root root   4096 Oct  7 10:33 .github
+-rw-r--r--   1 root root    148 Oct  7 10:33 .gitignore
+-rw-r--r--   1 root root    598 Oct  7 10:33 jest.config.js
+-rw-r--r--   1 root root    219 Oct  7 10:33 jest.coverage.config.js
+-rw-r--r--   1 root root   1120 Oct  7 10:33 LICENSE
+drwxr-xr-x 642 root root  28672 Dec  5 15:01 node_modules
+-rw-r--r--   1 root root     30 Oct  7 10:33 .npmignore
+-rw-r--r--   1 root root   2674 Dec  5 14:54 package.json
+-rw-r--r--   1 root root 613846 Dec  5 15:01 package-lock.json
+-rw-r--r--   1 root root    115 Oct  7 10:33 patch.ttl
+-rw-r--r--   1 root root    250 Dec  6 07:41 pm3.sh
+-rw-r--r--   1 root root   9586 Dec  3 19:01 README.md
+drwxr-xr-x   6 root root   4096 Oct  7 10:33 src
+drwxr-xr-x   4 root root   4096 Oct  7 10:33 templates
+drwxr-xr-x   5 root root   4096 Oct  7 10:33 test
+-rw-r--r--   1 root root    867 Dec  3 19:01 tsconfig.json
+drwxr-xr-x   2 root root   4096 Oct  7 10:33 www
 ```
 `/data/pivot0/pivot/config/prod.json`
 ```
