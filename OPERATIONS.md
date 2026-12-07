@@ -1,28 +1,10 @@
 # teamid.live
-Solid-Pivot-Server of [meisdata.io](https://meisdata.io)
+Solid-Pivot-Server of [meisdata.io](https://meisdata.io) running on node 22.11.0
 - - - -
 
-`/data/pivot0/pivot/node_modules/@solid/community-server/config/identity/email$ less default.json`
-```
-{
-  "@context": "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld",
-  "@graph": [
-    {
-      "comment": "This is an example of what an actual email sender configuration would look like.",
-      "@id": "urn:solid-server:default:EmailSender",
-      "@type": "BaseEmailSender",
-      "args_senderName": "info@meisdata.io",
-      "args_emailConfig_host": "smtp-pulse.com",
-      "args_emailConfig_port": 465,
-      "args_emailConfig_auth_user": "meisdata@gmail.com",
-      "args_emailConfig_auth_pass": "black"
-    }
-  ]
-}
-```
 no nginx
 
-config feb 2026
+config dec 2026
 
 `/data/pivot0/pivot`
 ```
@@ -57,8 +39,7 @@ drwxr-xr-x   2 root root   4096 Feb 24 17:17 www
 `/data/pivot0/pivot/config/prod.json`
 ```
 {
-  "comment": "Copied from https://github.com/SolidOS/css-mashlib/blob/ae21af4685f6c95c1f091cacd952831f272ea119/config/https-mashlib-subdomain-file.json, (1) pivot:config/http/handler/default.json, (2) pivot:
-config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json added as the last import",
+  "comment": "Copied from https://github.com/SolidOS/css-mashlib/blob/ae21af4685f6c95c1f091cacd952831f272ea119/config/https-mashlib-subdomain-file.json, (1) pivot:config/http/handler/default.json, (2) pivot:config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json added as the last import",
   "@context": [
     "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@solid/pivot/^1.0.0/components/context.jsonld"
@@ -91,6 +72,7 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
     "css:config/util/auxiliary/acl.json",
     "css:config/util/identifiers/suffix.json",
     "css:config/util/logging/winston.json",
+    "css:config/util/index/default.json",
     "css:config/util/representation-conversion/default.json",
     "css:config/util/resource-locker/file.json",
     "css:config/util/variables/default.json",
@@ -108,7 +90,7 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
         "relativeWebIdPath": "profile/card#me"
       }
     },
-{
+    {
       "comment": [
         "A filesystem-based server with Databrowser as UI.",
         "Derived from config/file-no-setup.json"
@@ -131,6 +113,7 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
     }
   ]
 }
+
 ```
 `/data/pivot0/pivot/custom-config.json`
 ```
@@ -153,7 +136,7 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
           "emailConfig_host": "smtp-pulse.com",
           "emailConfig_port": 465,
           "emailConfig_auth_user": "meisdata@gmail.com",
-          "emailConfig_auth_pass": "black"
+          "emailConfig_auth_pass": "black"          
         }
       },
       {
@@ -180,8 +163,14 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
         }
       },
       {
-        "comment": "Serve Databrowser as default representation",
-        "@id": "urn:solid-server:default:DefaultUiConverter",
+        "comment": [
+          "Serve Databrowser as default representation.",
+          "CSS 7.3 moved the default instance into css:config/util/index/default.json,",
+          "so this is an Override of that instance rather than a second definition."
+        ],
+        "@type": "Override",
+        "overrideInstance": { "@id": "urn:solid-server:default:DefaultUiConverter" },
+        "overrideParameters": {
         "@type": "ConstantConverter",
         "contentType": "text/html",
         "filePath": "./node_modules/mashlib/dist/databrowser.html",
@@ -192,6 +181,7 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
           "image/*",
           "application/pdf"
         ]
+        }
       },
       {
         "comment": "Remove the Markdown to HTML converter from the default chained converter",
@@ -204,65 +194,19 @@ config/storage/middleware/default.json, (3) pivot:config/pivot-overrides.json ad
         }]
       },
       {
-        "comment": "Serve Mashlib static files.",
+        "comment": "Serve Mashlib static files from /dist/ folder.",
         "@id": "urn:solid-server:default:StaticAssetHandler",
         "@type": "StaticAssetHandler",
         "assets": [
           {
             "@type": "StaticAssetEntry",
-            "relativeUrl": "/browse.html",
-            "filePath": "./node_modules/mashlib/dist/browse.html"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/mash.css",
-            "filePath": "./node_modules/mashlib/dist/mash.css"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/mashlib.js",
-            "filePath": "./node_modules/mashlib/dist/mashlib.js"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/mashlib.js.map",
-            "filePath": "./node_modules/mashlib/dist/mashlib.js.map"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/mashlib.min.js",
-            "filePath": "./node_modules/mashlib/dist/mashlib.min.js"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/mashlib.min.js.map",
-            "filePath": "./node_modules/mashlib/dist/mashlib.min.js.map"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/841.mashlib.js",
-            "filePath": "./node_modules/mashlib/dist/841.mashlibDo you know if .js"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/841.mashlib.map",
-            "filePath": "./node_modules/mashlib/dist/841.mashlib.map"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/841.mashlib.min.js",
-            "filePath": "./node_modules/mashlib/dist/841.mashlib.min.js"
-          },
-          {
-            "@type": "StaticAssetEntry",
-            "relativeUrl": "/841.mashlib.min.js.map",
-            "filePath": "./node_modules/mashlib/dist/841.mashlib.min.js.map"
+            "relativeUrl": "/",
+            "filePath": "./node_modules/mashlib/dist/"
           }
         ]
       }
     ]
   }
-  
 
 ```
 email config has changed
